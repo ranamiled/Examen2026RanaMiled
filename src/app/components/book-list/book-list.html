@@ -1,0 +1,22 @@
+<div class="books">
+  <h2>Livres d'informatique</h2>
+
+  <p *ngIf="isLoading">Chargement des livres...</p>
+  <p *ngIf="error">{{ error }}</p>
+
+  <div class="grid" *ngIf="!isLoading && booksList.length">
+    <div
+      class="card"
+      *ngFor="let book of booksList; trackBy: getBookId"
+      (click)="openDetails(book)"
+    >
+      <img [src]="getCoverUrl(book.cover_id)" alt="{{book.title}}" />
+      <h3>{{book.title}}</h3>
+      <p *ngIf="book.first_publish_year">Année : {{book.first_publish_year}}</p>
+    </div>
+  </div>
+
+  <p *ngIf="!isLoading && !booksList.length && !error">
+    Aucun livre trouvé pour ces critères.
+  </p>
+</div>

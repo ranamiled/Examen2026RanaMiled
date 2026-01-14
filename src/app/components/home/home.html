@@ -1,0 +1,7 @@
+<app-search-bar (search)="onSearch($event)"></app-search-bar>
+
+<app-book-list
+  [title]="searchTitle"
+  [year]="searchYear">
+</app-book-list>
+

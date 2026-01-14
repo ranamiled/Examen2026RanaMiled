@@ -1,0 +1,26 @@
+<div class="book-details">
+  <p *ngIf="isLoading">Chargement des détails du livre...</p>
+  <p *ngIf="error">{{ error }}</p>
+
+  <ng-container *ngIf="book">
+    <h2>{{ book.title }}</h2>
+
+    <p *ngIf="book.subtitle">
+      <strong>Sous-titre :</strong> {{ book.subtitle }}
+    </p>
+
+    <p *ngIf="book.first_publish_year || book.first_publish_date">
+      <strong>Première édition :</strong>
+      {{ book.first_publish_year || book.first_publish_date }}
+    </p>
+
+    <p *ngIf="book.description">
+      <strong>Description :</strong>
+    </p>
+    <p *ngIf="book.description">
+      <!-- description peut être une chaîne OU un objet { value } -->
+      {{ (book.description?.value || book.description) }}
+    </p>
+  </ng-container>
+</div>
+
