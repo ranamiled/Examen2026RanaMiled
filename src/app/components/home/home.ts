@@ -7,7 +7,7 @@ import { BookList } from '../book-list/book-list';
   standalone: true,
   imports: [SearchBar, BookList],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrls: ['./home.css']
 })
 export class Home {
   searchTitle?: string;

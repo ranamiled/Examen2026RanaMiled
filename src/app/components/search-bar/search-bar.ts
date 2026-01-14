@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
         type="text"
         placeholder="Titre du livre..."
         [(ngModel)]="title"
+        (ngModelChange)="emitSearch()"
         (keyup.enter)="emitSearch()"
       />
 
@@ -18,6 +19,7 @@ import { FormsModule } from '@angular/forms';
         type="number"
         placeholder="Année 1ʳᵉ éd."
         [(ngModel)]="year"
+        (ngModelChange)="emitSearch()"
         (keyup.enter)="emitSearch()"
       />
 
@@ -53,6 +55,9 @@ export class SearchBar {
   @Output() search = new EventEmitter<{ title?: string; year?: number }>();
 
   emitSearch() {
+    // Log pour vérifier que la barre de recherche émet bien
+    console.log('[SearchBar] emitSearch', { title: this.title, year: this.year });
+
     this.search.emit({
       title: this.title.trim() || undefined,
       year: this.year ?? undefined

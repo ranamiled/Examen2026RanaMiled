@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { finalize } from 'rxjs/operators';
+
 import { BookService } from '../../services/book.service';
 
 @Component({
@@ -8,7 +10,7 @@ import { BookService } from '../../services/book.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './book-details.html',
-  styleUrl: './book-details.css'
+  styleUrls: ['./book-details.css']
 })
 export class BookDetails implements OnInit {
   bookId = '';
@@ -18,7 +20,8 @@ export class BookDetails implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private bookService: BookService
+    private bookService: BookService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -30,19 +33,26 @@ export class BookDetails implements OnInit {
     }
 
     this.bookId = id;
+    console.log('[BookDetails] Chargement du livre', this.bookId);
 
-    this.bookService.getBookById(this.bookId).subscribe({
-      next: (data: any) => {
-        console.log('Détails du livre chargés pour', this.bookId, data);
-        this.book = data;
-        this.isLoading = false;
-      },
-      error: () => {
-        console.error('Erreur lors du chargement des détails du livre', this.bookId);
-        this.error = 'Erreur lors du chargement des détails du livre.';
-        this.isLoading = false;
-      }
-    });
+    this.bookService
+      .getBookById(this.bookId)
+      .pipe(
+        finalize(() => {
+          this.isLoading = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (data: any) => {
+          console.log('[BookDetails] Détails reçus pour', this.bookId, data);
+          this.book = data;
+        },
+        error: (err) => {
+          console.error('[BookDetails] Erreur lors du chargement des détails', this.bookId, err);
+          this.error = 'Erreur lors du chargement des détails du livre.';
+        }
+      });
   }
 }
 
